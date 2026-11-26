@@ -1,0 +1,57 @@
+================================================================================
+CONFRONTO A* vs HPA*
+================================================================================
+
+Metrica                                               A*            HPA*
+--------------------------------------------------------------------------------
+NODI/CELLE ESPLORATI
+  Nodi astratti (grafo gerarchico)                     -              68
+  Celle refinement (A* locale)                      1462             291
+  TOTALE esplorati                                  1462             359
+
+QUALITÀ PERCORSO
+  Lunghezza (numero celle)                           151             151
+  Costo effettivo                                 151.66          152.49
+  Differenza costo                                  0.0%          +0.55%
+
+TEMPO DI ESECUZIONE
+  Preprocessing (offline)                              -          65.65ms
+  Ricerca online (search+refinement)              42.42ms          17.56ms
+  TOTALE (preprocessing + online)                 42.42ms          83.21ms
+  Speedup (solo ricerca online)                    1.00x           2.42x
+
+MEMORIA
+  Preprocessing (grafo + cluster)                      -          94.05KB
+  Ricerca (strutture A*)                           0.00KB               -
+
+EFFICIENZA
+  Esplorazione risparmiata                      baseline  -1103 (+68.9%)
+================================================================================
+
+LaTeX TABLE:
+================================================================================
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Metrica} & \textbf{A*} & \textbf{HPA*} \\
+\hline
+\multicolumn{3}{c}{\textit{Nodi/Celle Esplorati}} \\
+Nodi astratti & - & 68 \\
+Celle refinement & 1462 & 291 \\
+\textbf{Totale} & \textbf{1462} & \textbf{359} \\
+\hline
+\multicolumn{3}{c}{\textit{Qualità Percorso}} \\
+Lunghezza (celle) & 151 & 151 \\
+Costo effettivo & 151.66 & 152.49 \\
+Differenza costo & 0\% & +0.55\% \\
+\hline
+\multicolumn{3}{c}{\textit{Tempo di Esecuzione (ms)}} \\
+Preprocessing & - & 65.65 \\
+Ricerca online & 42.42 & 17.56 \\
+Speedup & 1.00x & 2.42x \\
+\hline
+\end{tabular}
+\caption{Confronto tra A* e HPA* su labirinto 40x40}
+\label{tab:comparison}
+\end{table}

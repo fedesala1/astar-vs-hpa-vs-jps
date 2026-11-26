@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Ambienti virtuali
+venv/
+.venv/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# File di debug
+jps_debug_*.txt
+
+# Output generati (video, immagini, risultati)
+*.mp4
+*.avi
+*.png
+!docs/*.png
